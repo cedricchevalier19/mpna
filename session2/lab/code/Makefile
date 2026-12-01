@@ -2,6 +2,7 @@
 #
 #   make                build ./spmv
 #   make STUDENT=...    build with another implementation file
+#   make test           check coo_to_csr and SpMV on small matrices (tests/)
 #   make clean
 
 CC      ?= gcc
@@ -20,7 +21,10 @@ spmv: $(OBJS)
 student.o: $(STUDENT) sparse.h
 	$(CC) $(CFLAGS) -I. -c $(STUDENT) -o $@
 
+test: spmv
+	./tests/run.sh
+
 clean:
 	rm -f spmv $(OBJS)
 
-.PHONY: clean
+.PHONY: test clean

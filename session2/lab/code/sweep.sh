@@ -1,7 +1,7 @@
 #!/bin/sh
 # sweep.sh — SpMV on Poisson 2D/3D of growing size, 1..max threads -> results.csv
 # Usage: ./sweep.sh [extra .mtx files...]
-MAXT=${MAXT:-$(nproc 2>/dev/null || echo 4)}
+MAXT=${MAXT:-$(nproc 2>/dev/null || getconf _NPROCESSORS_ONLN 2>/dev/null || echo 4)}
 OUT=results.csv
 echo "threads,matrix,variant,nrows,nnz,time_s,gflops,gbytes_s,rel_error" > "$OUT"
 MATRICES="poisson2d:100 poisson2d:300 poisson2d:1000 poisson2d:2000 poisson3d:20 poisson3d:50 poisson3d:100 $*"
