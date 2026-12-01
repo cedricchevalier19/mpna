@@ -12,3 +12,5 @@ python3 rsvd.py                                 # part C: randomized SVD
 ```
 
 Write your C code in `eigen_student.c` and your Python code in `rsvd.py`. Instructions: `../lab3.pdf`.
+
+With Docker, from the repository root: `docker compose run --rm lab3-eigen` opens a shell in this folder with every tool installed (see `docker/README.md`).

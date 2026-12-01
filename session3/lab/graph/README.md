@@ -13,3 +13,5 @@ python3 plot.py 60 30               # -> fiedler.png
 ```
 
 Write your code in `graph_student.c`. Instructions: `../lab3.pdf`.
+
+With Docker, from the repository root: `docker compose run --rm lab3-graph` opens a shell in this folder with every tool installed (see `docker/README.md`).
